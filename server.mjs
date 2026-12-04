@@ -17,8 +17,16 @@ const HTML_FILE = process.env.FARM_HTML || [resolve(HERE, 'index.html'), resolve
 const ORIGINS = (process.env.FARM_ORIGIN || '').split(',').map(s => s.trim()).filter(Boolean);
 const TRUST_PROXY = process.env.TRUST_PROXY === '1'; // behind a reverse proxy that sets X-Forwarded-For
 
-mkdirSync(dirname(DB_FILE), { recursive: true });
-const db = new DatabaseSync(DB_FILE);
+let db;
+try {
+  mkdirSync(dirname(DB_FILE), { recursive: true });
+  db = new DatabaseSync(DB_FILE);
+} catch (error) {
+  console.error(`[database] Cannot open SQLite database at "${DB_FILE}".`);
+  console.error('[database] Check that DB_FILE points to a writable directory. On Render, attach a Persistent Disk mounted at /data.');
+  console.error(error);
+  process.exit(1);
+}
 db.exec(`
 PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA foreign_keys=ON;
 CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, name_lc TEXT UNIQUE NOT NULL, uname TEXT NOT NULL, hash TEXT NOT NULL, salt TEXT NOT NULL, created INTEGER NOT NULL, seen INTEGER NOT NULL DEFAULT 0);
@@ -433,4 +441,4 @@ setInterval(() => { try { q('DELETE FROM sessions WHERE exp<?').run(Date.now());
 const stop = () => { server.close(() => { try { db.close(); } catch { /* already closed */ } process.exit(0); }); setTimeout(() => process.exit(0), 3000).unref(); };
 process.on('SIGTERM', stop);
 process.on('SIGINT', stop);
-server.listen(PORT, () => console.log('สวนผักพิกเซล เซิร์ฟเวอร์พร้อมที่ http://localhost:' + PORT + (HTML_FILE ? '' : '  (ยังไม่พบ index.html)')));
+server.listen(PORT, '0.0.0.0', () => console.log('สวนผักพิกเซล เซิร์ฟเวอร์พร้อมที่ http://0.0.0.0:' + PORT + (HTML_FILE ? '' : '  (ยังไม่พบ index.html)')));

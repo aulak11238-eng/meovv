@@ -35,11 +35,18 @@ node server.mjs             # เปิด http://localhost:8080
 1. สร้าง `dist/index.html` ด้วย `python3 build.py`
 2. อัปโหลดโฟลเดอร์ `server/` พร้อมไฟล์ `index.html` ไปไว้ข้างกัน หรือใช้ `server/Dockerfile`
    (`python3 build.py && docker build -f server/Dockerfile -t pixel-veg-garden .`)
-3. ตั้ง `TRUST_PROXY=1` และผูก **ดิสก์ถาวร** ไว้ที่ `/data` (Dockerfile ตั้งให้แล้ว)
-4. ใช้ HTTPS เสมอ (โฮสต์ส่วนใหญ่ให้ฟรี) เพราะรหัสผ่านและโทเคนเดินทางผ่านเครือข่าย
+3. ตั้ง `TRUST_PROXY=1` และผูก **Persistent Disk** ไว้ที่ `/data` โดยตั้ง `DB_FILE=/data/farm.db`
+4. สำหรับ Render ให้ตั้ง Health Check Path เป็น `/api/health` และใช้ Web Service เพียง 1 instance เมื่อเก็บ SQLite ไว้บน Persistent Disk
+5. ใช้ HTTPS เสมอ (โฮสต์ส่วนใหญ่ให้ฟรี) เพราะรหัสผ่านและโทเคนเดินทางผ่านเครือข่าย
+
+**สำคัญสำหรับ Render:**
+- ต้องใช้แผนที่รองรับ Persistent Disk และสร้าง Disk ในหน้า Service → Disks โดยกำหนด Mount Path เป็น `/data` เอง
+- `VOLUME /data` ใน Dockerfile เป็นเพียง mount point ของ Docker ไม่ได้สร้าง Render Persistent Disk ให้อัตโนมัติ
+- Docker entrypoint จะจัดสิทธิ์ `/data` และไฟล์ SQLite/WAL ที่มีอยู่ แล้วลดสิทธิ์ไปรัน Node ด้วยผู้ใช้ `node` เพื่อไม่ให้ SQLite ล้มเหลวเพราะสิทธิ์โฟลเดอร์
+- SQLite บน Persistent Disk ใช้ได้กับ service instance เดียว อย่าปรับจำนวน instance เป็นมากกว่า 1
+- หากไม่มี Persistent Disk แอปอาจเริ่มทำงานได้ แต่ไฟล์ฐานข้อมูลอยู่บน filesystem ชั่วคราวและอาจหายเมื่อ Deploy หรือ Restart
 
 ที่ใช้ได้: VPS เล็ก ๆ (รัน `node server.mjs` ด้วย systemd หรือ pm2 และใส่ Caddy/nginx ไว้หน้าเพื่อทำ HTTPS), Fly.io (volume), Railway (volume), Render (ต้องเป็นแผนที่มี Persistent Disk)
-**ระวัง:** แผนฟรีที่ไม่มีดิสก์ถาวร ไฟล์ฐานข้อมูลจะหายเมื่อรีสตาร์ต
 
 **แบบแยกหน้าเกมกับ API** (เช่น หน้าเกมอยู่ Netlify/Cloudflare Pages)
 
