@@ -1,0 +1,558 @@
+/* ============================================================================
+   Character, Pet, Crop, Building & Item Animations
+   ============================================================================ */
+
+/* ---------- Crops by stage & mutation ---------- */
+@keyframes anim-sprout-pop {
+  0% { transform: scale(0.35) translateY(8px); opacity: 0.4; }
+  65% { transform: scale(1.12) translateY(-2px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+@keyframes anim-crop-sway {
+  0%, 100% { transform: rotate(-2.5deg) translateY(0); }
+  50% { transform: rotate(2.5deg) translateY(-1px); }
+}
+@keyframes anim-crop-breathe {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  50% { transform: scaleY(1.06) scaleX(0.97); }
+}
+@keyframes anim-crop-ready {
+  0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 2px 0 rgba(0,0,0,0.18)); }
+  45% { transform: translateY(-4px) scale(1.06, 0.96); filter: drop-shadow(0 5px 4px rgba(255,210,70,0.45)); }
+  70% { transform: translateY(-1px) scale(0.98, 1.03); }
+}
+@keyframes anim-mutated-aura {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(255, 215, 64, 0.9)) hue-rotate(0deg);
+    transform: translateY(0) scale(1.04);
+  }
+  50% {
+    filter: drop-shadow(0 0 11px rgba(255, 160, 240, 0.95)) hue-rotate(25deg);
+    transform: translateY(-5px) scale(1.09);
+  }
+}
+@keyframes anim-water-splash {
+  0% { transform: scale(0.4) translateY(-8px); opacity: 1; }
+  70% { transform: scale(1.25) translateY(2px); opacity: 0.9; }
+  100% { transform: scale(1.5) translateY(6px); opacity: 0; }
+}
+
+.plot.s-sprout .crop {
+  transform-origin: bottom center;
+  animation: anim-sprout-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), anim-crop-sway 3.2s ease-in-out infinite 0.4s;
+}
+.plot.s-young .crop {
+  transform-origin: bottom center;
+  animation: anim-crop-breathe 2.6s ease-in-out infinite, anim-crop-sway 3.8s ease-in-out infinite;
+}
+.plot.s-ripe .crop {
+  transform-origin: bottom center;
+  animation: anim-crop-ready 1.8s ease-in-out infinite;
+}
+.plot.mutated .crop {
+  animation: anim-mutated-aura 1.9s ease-in-out infinite !important;
+}
+.plot.mutated::after {
+  content: "★";
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 13px;
+  color: #ffd740;
+  text-shadow: 0 1px 2px #5d3815;
+  pointer-events: none;
+  animation: anim-crop-ready 1.4s ease-in-out infinite;
+}
+.plot.just-watered::before {
+  content: "";
+  position: absolute;
+  inset: 20% 24%;
+  border-radius: 50%;
+  border: 3px solid rgba(90, 195, 255, 0.85);
+  pointer-events: none;
+  z-index: 4;
+  animation: anim-water-splash 0.55s ease-out forwards;
+}
+
+/* ---------- Pets: Species-specific motion ---------- */
+@keyframes anim-pet-fowl {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  20% { transform: translateY(-3px) rotate(-6deg); }
+  35% { transform: translateY(1px) rotate(8deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-2px) rotate(3deg); }
+}
+@keyframes anim-pet-mammal {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  30% { transform: translateY(-4px) scale(0.97, 1.04); }
+  60% { transform: translateY(0) scale(1.03, 0.97); }
+}
+@keyframes anim-pet-frog {
+  0%, 70%, 100% { transform: translateY(0) scale(1, 1); }
+  78% { transform: translateY(2px) scale(1.12, 0.86); }
+  88% { transform: translateY(-12px) scale(0.92, 1.1); }
+}
+@keyframes anim-pet-bird {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-7px) rotate(4deg); }
+}
+@keyframes anim-pet-reptile {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(2px) rotate(2deg); }
+  75% { transform: translateX(-2px) rotate(-2deg); }
+}
+@keyframes anim-pet-arctic {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(6deg) translateY(-3px); }
+}
+@keyframes anim-pet-joy {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-14px) scale(1.14, 0.9); }
+  65% { transform: translateY(-4px) scale(0.95, 1.08); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.pet[data-species="fowl"] > img { animation: anim-pet-fowl 2.4s ease-in-out infinite; transform-origin: bottom center; }
+.pet[data-species="mammal"] > img { animation: anim-pet-mammal 2.1s ease-in-out infinite; transform-origin: bottom center; }
+.pet[data-species="frog"] > img { animation: anim-pet-frog 3.1s ease-in-out infinite; transform-origin: bottom center; }
+.pet[data-species="bird"] > img { animation: anim-pet-bird 1.6s ease-in-out infinite; transform-origin: center; }
+.pet[data-species="reptile"] > img { animation: anim-pet-reptile 4s ease-in-out infinite; transform-origin: bottom center; }
+.pet[data-species="arctic"] > img { animation: anim-pet-arctic 1.9s ease-in-out infinite; transform-origin: bottom center; }
+.pet.pet-joy > img { animation: anim-pet-joy 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) !important; }
+
+/* ---------- Scene: Buildings, Trees, Flowers, Robot, Chest ---------- */
+@keyframes anim-tree-sway {
+  0%, 100% { transform: rotate(-1.4deg) skewX(-0.5deg); }
+  50% { transform: rotate(1.6deg) skewX(0.6deg); }
+}
+@keyframes anim-flower-nod {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes anim-robot-hover {
+  0%, 100% { transform: translateY(0); filter: drop-shadow(0 4px 2px rgba(0,0,0,0.22)); }
+  50% { transform: translateY(-5px); filter: drop-shadow(0 8px 5px rgba(80,210,255,0.4)); }
+}
+@keyframes anim-chest-gleam {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-3px) scale(1.05); filter: drop-shadow(0 0 8px rgba(255,215,64,0.7)); }
+}
+@keyframes anim-smoke-rise {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 0.75; }
+  100% { transform: translate(10px, -28px) scale(1.4); opacity: 0; }
+}
+
+.scene .deco-tree { transform-origin: bottom center; animation: anim-tree-sway 5.5s ease-in-out infinite; }
+.scene .deco-tree:nth-of-type(2) { animation-delay: -1.8s; }
+.scene .deco-tree:nth-of-type(3) { animation-delay: -3.2s; }
+.scene .s-fl { transform-origin: bottom center; animation: anim-flower-nod 3.4s ease-in-out infinite; }
+.scene .s-fl:nth-of-type(odd) { animation-delay: -1.3s; }
+.scene .s-robot.is-active img { animation: anim-robot-hover 1.8s ease-in-out infinite; }
+.scene .s-chest:not([hidden]) img { animation: anim-chest-gleam 2.2s ease-in-out infinite; }
+.scene .s-house::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 24%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+  animation: anim-smoke-rise 2.6s ease-out infinite;
+}
+
+/* ---------- Items, Shop Cards, Tool Buttons & Showcase ---------- */
+@keyframes anim-item-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(2deg); }
+}
+@keyframes anim-tool-swing {
+  0% { transform: rotate(0deg) scale(1); }
+  30% { transform: rotate(-22deg) scale(1.12); }
+  65% { transform: rotate(14deg) scale(1.06); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+@keyframes anim-coin-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.14) rotate(8deg); }
+}
+
+.tool:active img, .tool.anim-swing img { animation: anim-tool-swing 0.42s ease-out; }
+.card:hover .pic, .tile:hover img { animation: anim-item-float 1.4s ease-in-out infinite; }
+#coinPill img { animation: anim-coin-pulse 3.6s ease-in-out infinite; }
+
+/* ---------- Showcase Grid & New Social Panels ---------- */
+.anim-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.anim-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 8px 10px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.anim-card:hover { transform: translateY(-2px); border-color: var(--go); }
+.anim-stage {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: radial-gradient(circle, rgba(255,244,200,0.65), rgba(211,167,102,0.18));
+  position: relative;
+  overflow: visible;
+}
+.anim-stage img { width: 44px; height: 44px; object-fit: contain; }
+.anim-label { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+.anim-tag { font-size: 11px; color: var(--muted); background: var(--panel-2); padding: 2px 8px; border-radius: 999px; }
+
+/* Friend farm visit modal */
+.visit-farm-box { display: flex; flex-direction: column; gap: 10px; }
+.visit-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px;
+  background: linear-gradient(180deg, var(--grass), var(--grass-2));
+  border: 3px solid var(--wood-d);
+  border-radius: 12px;
+}
+.visit-plot {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: rgba(93, 56, 21, 0.35);
+  border: 2px solid rgba(93, 56, 21, 0.45);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.visit-plot img { width: 72%; height: 72%; object-fit: contain; }
+.visit-plot.ripe img { animation: anim-crop-ready 1.8s ease-in-out infinite; }
+.visit-plot.mutated img { animation: anim-mutated-aura 1.9s ease-in-out infinite; }
+.visit-plot .v-drop {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 14px;
+  height: 14px;
+}
+.visit-pets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--panel-2);
+  border-radius: 10px;
+  border: 2px solid var(--line);
+}
+.visit-pet-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px 3px 5px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+}
+.visit-pet-pill img { width: 22px; height: 22px; object-fit: contain; animation: anim-pet-mammal 2.2s ease-in-out infinite; }
+
+/* Market & Co-op UI */
+.market-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  padding: 10px;
+  background: var(--panel-2);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+.market-form select, .market-form input {
+  min-height: 38px;
+  padding: 4px 10px;
+  border: 2px solid var(--wood);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+.coop-card {
+  padding: 12px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 10px;
+}
+.coop-bar {
+  height: 16px;
+  background: var(--panel-2);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.coop-bar > i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #47b849, #88e05c);
+  transition: width 0.35s ease;
+}
+.ws-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.ws-pill i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9ca3af;
+  display: inline-block;
+}
+.ws-pill.on i { background: #38b249; box-shadow: 0 0 6px #38b249; }
+
+/* ---------- Atmosphere Particles: Fireflies, Rain Splashes, Dust Puffs ---------- */
+@keyframes anim-firefly {
+  0%, 100% { transform: translate(0, 0) scale(0.8); opacity: 0.2; }
+  35% { transform: translate(14px, -16px) scale(1.2); opacity: 0.95; }
+  70% { transform: translate(-10px, -24px) scale(0.95); opacity: 0.6; }
+}
+@keyframes anim-rain-splash {
+  0% { transform: scale(0.3); opacity: 0.85; }
+  100% { transform: scale(1.7, 0.7); opacity: 0; }
+}
+@keyframes anim-dust-puff {
+  0% { transform: translate(-50%, 0) scale(0.5); opacity: 0.65; }
+  100% { transform: translate(-50%, -12px) scale(1.35); opacity: 0; }
+}
+@keyframes anim-pest-pop {
+  0% { transform: translate(-50%, 25%) scale(0.35); opacity: 0; }
+  45% { transform: translate(-50%, -12%) scale(1.12); opacity: 1; }
+  75% { transform: translate(-50%, -4%) scale(0.96); }
+  100% { transform: translate(-50%, -8%) scale(1); }
+}
+
+.scene .firefly {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffe875;
+  box-shadow: 0 0 8px 2px rgba(255, 232, 117, 0.85);
+  pointer-events: none;
+  z-index: 6;
+  animation: anim-firefly 4.4s ease-in-out infinite;
+}
+.scene .rain-splash {
+  position: absolute;
+  width: 14px;
+  height: 6px;
+  border-radius: 50%;
+  border: 2px solid rgba(190, 235, 255, 0.85);
+  pointer-events: none;
+  z-index: 7;
+  animation: anim-rain-splash 0.6s ease-out forwards;
+}
+.dust-puff {
+  position: absolute;
+  width: 14px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 245, 215, 0.65);
+  pointer-events: none;
+  z-index: 1;
+  animation: anim-dust-puff 0.55s ease-out forwards;
+}
+
+/* ---------- Mole / Pest Mini-Game ---------- */
+.pest-pop {
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  width: 56%;
+  height: 56%;
+  padding: 0;
+  border: 0;
+  background: radial-gradient(circle, rgba(255, 220, 120, 0.55), transparent 72%);
+  border-radius: 50%;
+  z-index: 8;
+  cursor: pointer;
+  animation: anim-pest-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.pest-pop img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45));
+}
+.pest-pop::after {
+  content: "แตะไล่!";
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #d93829;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Offline Banner, LiveOps Banner, PWA Install Card ---------- */
+.offline-banner {
+  margin: 0 0 8px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: #7c3b16;
+  color: #fff4d8;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: center;
+  border: 2px solid #4c230c;
+}
+.liveops-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, var(--panel-2), var(--gold-bg));
+  border: 2px solid var(--line);
+}
+.liveops-banner img { width: 32px; height: 32px; object-fit: contain; flex: none; }
+.liveops-banner .title { font-size: 13.5px; font-weight: 600; }
+.liveops-banner .meta { font-size: 11.5px; color: var(--muted); }
+.pwa-install-card {
+  padding: 10px 12px;
+  margin: 8px 0;
+  border-radius: 12px;
+  background: var(--panel-2);
+  border: 2px solid var(--line);
+}
+
+/* ---------- Stickers in Chat ---------- */
+.sticker-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  background: var(--panel-2);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 6px;
+}
+.sticker-btn {
+  width: 34px;
+  height: 34px;
+  padding: 3px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  display: grid;
+  place-items: center;
+}
+.sticker-btn:hover { transform: scale(1.1); border-color: var(--go); }
+.sticker-btn img { width: 24px; height: 24px; object-fit: contain; }
+.chat-sticker { width: 42px; height: 42px; object-fit: contain; vertical-align: middle; }
+
+/* ---------- Guild, Contest, Craft & Insights Cards ---------- */
+.guild-tag {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 7px;
+  background: var(--wood);
+  color: var(--wood-t);
+  font-size: 11px;
+  font-weight: 600;
+  margin-right: 5px;
+}
+.postcard-canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 3px solid var(--wood-d);
+  background: #87ceeb;
+  display: block;
+}
+.insight-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+.craft-ing-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.craft-ing {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+}
+.craft-ing.ok { border-color: var(--go); color: var(--go); font-weight: 500; }
+.craft-ing img { width: 16px; height: 16px; object-fit: contain; }
+
+/* Respect reduced motion or user toggle */
+:root[data-anim="off"] .plot .crop,
+:root[data-anim="off"] .plot.mutated::after,
+:root[data-anim="off"] .pet > img,
+:root[data-anim="off"] .scene .deco-tree,
+:root[data-anim="off"] .scene .s-fl,
+:root[data-anim="off"] .scene .s-robot img,
+:root[data-anim="off"] .scene .s-chest img,
+:root[data-anim="off"] .scene .s-house::after,
+:root[data-anim="off"] .scene .firefly,
+:root[data-anim="off"] .card:hover .pic,
+:root[data-anim="off"] .tile:hover img,
+:root[data-anim="off"] #coinPill img {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plot.s-sprout .crop,
+  .plot.s-young .crop,
+  .plot.s-ripe .crop,
+  .plot.mutated .crop,
+  .plot.mutated::after,
+  .pet > img,
+  .scene .deco-tree,
+  .scene .s-fl,
+  .scene .s-robot img,
+  .scene .s-chest img,
+  .scene .s-house::after,
+  .scene .firefly,
+  .card:hover .pic,
+  .tile:hover img,
+  #coinPill img {
+    animation: none !important;
+  }
+}
